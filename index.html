@@ -27,13 +27,6 @@
     <meta name="twitter:description" content="UX/UI design, creative development and interactive digital experiences.">
     <meta name="twitter:image" content="./assets/images/OG_image.png">
 
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P7CVLS7L"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    </script>
-
 </head>
 
 
@@ -50,6 +43,27 @@
             
         </nav>
     </header>
+
+    <div    class="cookies-container"
+            role="region"
+            aria-label="Cookie preferences"
+    
+    >
+        <h2>Cookies <span>🍪</span></h2>
+
+        <div class="cookies-content">
+            <p>
+                I use Google Analytics to understand how visitors use this
+                website. You can accept or reject analytics cookies, and
+                change your choice at any time.
+            </p>
+        
+            <div class="cookies-buttons">
+            <button class="accept-cookies" id="accept-cookies">Accept</button>
+            <button class="reject-cookies" id="reject-cookies">Reject</button>
+            </div>
+        </div>
+    </div>
 <main class="main-content">
 <section id="home" class="hero-section">
         <div
@@ -130,15 +144,15 @@
                 After effects
             </div>
              <div class="skill-pill green">
-                Empathy
+                Empathic
             </div>
 
             <div class="skill-pill green">
-                Problem solving
+                Problem solver 
             </div>
 
             <div class="skill-pill">
-                Communication
+                persuasive 
             </div>
             
         </div>
@@ -219,7 +233,7 @@
 
 
         </div>
-    </div>
+        </div>
     </div>
 
     <div class="container">
@@ -391,6 +405,7 @@
             <a href="#about">About</a>
             <a href="#projects">Work</a>
             <a href="#contact">Contact</a>
+            <button id="cookies-btn">Cookies</button>
         </div>
         <div class="footer-bottom">
         <p>&copy; 2026 Tyron</p>
@@ -399,10 +414,11 @@
 
         </div>
     </footer>    
+    
     <script src="./src/js/main.js" type="module"></script>
     <script src="./src/js/projects.js" type="module"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
-    
+    <script src="./src/js/cookies.js" type="module"></script>
 </body>
 </html>

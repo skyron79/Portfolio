@@ -1008,9 +1008,6 @@ Footer
     transform: translateY(-5px);
     background-position: left bottom;
     transition: all .5s ease-out;
-    box-shadow: 3px 3px 0px #00e6774e;
-
-    
 }
 
 /* =========================
@@ -1052,7 +1049,7 @@ Footer
     font-weight: 700;
 }
 
-.footer-intro p {
+.footer-intro p{
     margin: 0;
     font-size: 16px;
     line-height: 1.4;
@@ -1115,7 +1112,10 @@ Footer
     margin-bottom: 8px;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links button {
+    border: none;
+    background: transparent;
     text-decoration: none;
 
     font-size: 15px;
@@ -1125,7 +1125,8 @@ Footer
     padding: 5px 0;
 }
 
-.footer-links a:hover {
+.footer-links a:hover, 
+.footer-links button:hover {
     transform: translateY(-5px);
     transition: all .5s ease-out;
     color: #00e676;
@@ -1333,8 +1334,9 @@ img {
     width: 30vw;
     padding-top: 12px;
     margin-top: 20px;
-    font-size: 13px;
+    font-size: 1.1em;
     line-height: 1.55;
+    color: #4f4c4c;
 }
 
 .project-cta {
@@ -1479,8 +1481,8 @@ img {
 }
 
 .stage-description {
-    width: 40vw;
-    font-size: 13px;
+    width: 45vw;
+    font-size: 1.1em;
     line-height: 1.6;
     color: #454545;
 }
@@ -1741,6 +1743,20 @@ project page V2
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 35px;
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Numbered circle */
@@ -1859,6 +1875,200 @@ project page V2
 .project-nav-btn:focus-visible {
     outline: 2px solid #000;
     outline-offset: 4px;
+}
+
+/*==========================
+cookies
+===========================*/
+.cookies-container[hidden] {
+    display: none;
+}
+.cookies-container.closing{
+    animation: slideUp 0.5s ease-in-out;
+}
+
+@keyframes slideUp{
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cookies-container,
+    .cookies-container.closing {
+        animation: none;
+    }
+}
+
+.cookies-container{
+    position: fixed;
+    margin-left:25vw;
+    top: 10px;
+    width: 50%;
+    background-color: white;
+    border: 1px solid #00e676;
+    color: black;
+    padding: 20px;
+    border-radius: 20px;
+    z-index: 1000;
+    animation: slideDown 0.5s ease-in-out;
+}
+
+@keyframes slideDown{
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+      
+        opacity: 1;
+    }
+}
+
+.cookies-container h2{
+    padding: 0 10px;
+    font-family: poppins,  sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.cookies-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+    font-family: poppins,  sans-serif;
+    font-size: 1.1em;
+    line-height: 1.5em;
+}
+.cookies-content p { 
+    font-size: 0.875em;
+    font-family: poppins, sans-serif;
+    color: #4f4c4c;
+    width: 75%;  
+}
+
+.cookies-container button{
+    padding: 5px 20px;
+    border-radius: 100px;
+    background-color: white;
+    border: 1px solid #00e676;
+    color: #00e676;
+    font-family: poppins,  sans-serif;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+
+    background: linear-gradient(to right, #00E676 50% ,white 50% );
+    background-size: 200% 100%;
+    background-position: right bottom;
+    transition: all .5s ease-out;
+}
+.cookies-container button:hover{
+   
+    background-position: left bottom;
+    transition: all .3s ease-out;
+    color:#000
+}
+
+
+.cookies-buttons{
+    display: flex;
+    gap: 10px;
+}
+/* =========================
+   MOBILE COOKIE BANNER
+========================= */
+
+@media (max-width: 732px) {
+    .cookies-container {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+
+        width: auto;
+        max-width: 500px;
+        max-height: calc(100dvh - 24px);
+        margin: 0 auto;
+        padding: 20px;
+
+        overflow-y: auto;
+        border-radius: 18px;
+    }
+
+    .cookies-container h2 {
+        padding: 0;
+        margin-bottom: 10px;
+        font-size: 1.15rem;
+    }
+
+    .cookies-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        padding: 0;
+        font-size: 1rem;
+    }
+
+    .cookies-content p {
+        width: 100%;
+        margin: 0;
+
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .cookies-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .cookies-container button {
+        flex: 1 1 130px;
+        min-height: 44px;
+        padding: 10px 16px;
+
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+
+/* Smaller screens */
+@media (max-width: 360px) {
+    .cookies-container {
+        padding: 16px;
+    }
+
+    .cookies-buttons {
+        flex-direction: column;
+    }
+
+    .cookies-container button {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .cookies-container {
+        animation: none;
+    }
+
+    .cookies-container button {
+        transition: none;
+    }
 }
 
 /* On touch devices, provide immediate feedback */
