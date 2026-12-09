@@ -33,6 +33,10 @@ function loadGTM() {
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
     document.head.appendChild(script);
+    const wingifyScript = document.createElement('script');
+    wingifyScript.async = true;
+    wingifyScript.src = 'https://edge.wingify.net/tag/1314945.js';
+    document.head.appendChild(wingifyScript);
 }
 
 // Check for existing consent in local storage
