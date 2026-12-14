@@ -124,10 +124,27 @@ nav{
     transition: all .5s ease-out;
 }
 .get-in-touch:hover{
-
     transform: translateY(-5px);
     background-position: left bottom;
     transition: all .3s ease-out;
+    color: black;
+}
+
+.stay-in-touch{
+    font-weight: 600;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1px solid #00E676;
+    background: #00E676;
+    background-size: 200% 100%;
+    background-position: right bottom;
+    transition: all .5s ease-out;
+
+}
+
+/*parrent of stay in touch needs to stay black*/
+.nav-links .stay-in-touch:hover{
     color: black;
 }
 
