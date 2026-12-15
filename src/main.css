@@ -69,10 +69,122 @@ nav{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /* background-color: rgb(255, 255, 255);
-    border-radius: 0px 0px 20px 20px;
-    border: 1px solid #c7f0b5; */
     
+}
+
+/* Hidden on desktop */
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 732px) {
+    /*
+       The navigation container is the reference point
+       for the dropdown menu.
+    */
+    .navbar {
+        position: relative;
+    }
+
+    /* Hamburger button */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        width: 44px;
+        height: 44px;
+        padding-right:20px;
+
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 3px;
+
+        border-radius: 10px;
+        background: #111;
+
+        transition:
+            transform 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    /* Turn the hamburger into a cross */
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Mobile dropdown */
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: calc(100% + 15px);
+        right: 0;
+        z-index: 1000;
+
+        width: min(250px, 85vw);
+        margin: 0;
+        padding: 12px;
+
+        list-style: none;
+        border: 1px solid #e5e5e5;
+        border-radius: 20px;
+
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+  
+    /* Hide the links until the hamburger is clicked */
+    .navbar .nav-links {
+        display: none;
+    }
+
+    /* Show the links when JavaScript adds is-open */
+    .navbar .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+    .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 14px 16px;
+
+        color: #111;
+
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle span {
+        transition: none;
+    }
 }
 .navbar{
     /* position: fixed; */
@@ -133,7 +245,6 @@ nav{
 .stay-in-touch{
     font-weight: 600;
     color: black;
-    padding: 10px 20px;
     border-radius: 100px;
     border: 1px solid #00E676;
     background: #00E676;

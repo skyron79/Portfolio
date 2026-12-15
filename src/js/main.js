@@ -259,3 +259,32 @@ categories.forEach((category) => {
     n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
     (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
     ml('account', '2868537');
+
+    // hamburger menu
+    const hamburger = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("#primary-navigation");
+
+    
+    function closeMenu() {
+        navMenu.classList.remove("is-open");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    hamburger.addEventListener("click", () => {
+    const isOpen = hamburger.getAttribute("aria-expanded") === "true";
+
+    navMenu.classList.toggle("is-open", !isOpen);
+    hamburger.setAttribute("aria-expanded", String(!isOpen));
+    hamburger.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation menu" : "Close navigation menu"
+    );
+});
+    navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
